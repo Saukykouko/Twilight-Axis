@@ -8,7 +8,7 @@
 	cooldown_time = 2 MINUTES
 	var/spell_duration = 12 SECONDS
 	var/spell_damage = 9
-	var/spell_radius = 5
+	var/spell_radius = 3
 
 /datum/action/cooldown/spell/blood_rain/cast(atom/cast_on)
 	. = ..()
@@ -120,3 +120,46 @@
 	if(custom_duration)
 		duration = custom_duration
 	. = ..()
+
+// Corruption spell - Targeted ability that blocks any healing
+/datum/action/cooldown/spell/corruption
+	name = "Corruption"
+	desc = "Curse the target, preventing any healing."
+	charge_required = TRUE
+	charge_time = 2 SECONDS
+	cooldown_time = 1.5 MINUTES
+	var/corruption_duration
+
+/datum/action/cooldown/spell/corruption/cast(atom/cast_on)
+	. = ..()
+	if(ishuman(cast_on))
+		var/mob/living/carbon/human/H = cast_on
+		if(H.anti_magic_check(TRUE, TRUE))
+			visible_message(span_warning("[src] fizzles on contact with [H]!"))
+			playsound(get_turf(H), 'sound/magic/magic_nulled.ogg', 100)
+			return FALSE
+		if(spell_guard_check(H))
+			H.visible_message(span_warning("[H] resists the corruption!"))
+			return FALSE
+		H.apply_status_effect(/datum/status_effect/debuff/corruption)
+		return TRUE
+	return FALSE
+
+/datum/status_effect/debuff/corruption
+	id = "corruption"
+	duration = 30 SECONDS
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/corruption
+
+/datum/status_effect/debuff/corruption/on_apply()
+	ADD_TRAIT(owner, TRAIT_NOHEAL, TRAIT_MIRACLE)
+	ADD_TRAIT(owner, TRAIT_NOREGEN, TRAIT_MIRACLE)
+	return ..()
+
+/datum/status_effect/debuff/corruption/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_NOHEAL, TRAIT_MIRACLE)
+	REMOVE_TRAIT(owner, TRAIT_NOREGEN, TRAIT_MIRACLE)
+	return ..()
+
+/atom/movable/screen/alert/status_effect/debuff/corruption
+	name = "Corruption"
+	desc = "Your lux and body is corrupted, preventing any healing from miracles and potions!"
