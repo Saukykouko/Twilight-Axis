@@ -53,7 +53,7 @@
 	name = "Cow Form"
 	desc = "Turns yourself into a strong and fast cow!"
 	invocation_type = "none"
-	recharge_time = 10 SECONDS
+	recharge_time = 3 MINUTES
 	miracle = FALSE
 	devotion_cost = 0
 	clothes_req = FALSE
@@ -75,7 +75,7 @@
 	name = "Troll Form"
 	desc = "Turns yourself into a big, slow troll!"
 	invocation_type = "none"
-	recharge_time = 10 SECONDS
+	recharge_time = 3 MINUTES
 	miracle = FALSE
 	devotion_cost = 0
 	clothes_req = FALSE

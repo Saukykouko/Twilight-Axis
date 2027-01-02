@@ -118,10 +118,20 @@
 /datum/hag_boon/trait/thermal_vision
 	name = "Trait - Thermal Vision"
 	trait_to_apply = TRAIT_THERMAL_VISION
-	desc = "The bearer will gain unique vision, that allows to see livings through walls..."
+	desc = "The bearer will gain unique vision, that allows to see livings through walls."
 	points = 40
 
 /datum/hag_boon/trait/thermal_vision/apply_boon_effect(mob/living/L)
+	. = ..()
+	L.update_sight()
+
+/datum/hag_boon/trait/xray_vision
+	name = "Trait - Xray Vision"
+	trait_to_apply = TRAIT_XRAY_VISION
+	desc = "The bearer will gain unique vision, that allows to see livings and objects through walls!"
+	points = 60
+
+/datum/hag_boon/trait/xray_vision/apply_boon_effect(mob/living/L)
 	. = ..()
 	L.update_sight()
 
@@ -142,6 +152,12 @@
 	trait_to_apply = TRAIT_GUARDSMAN
 	desc = "The bearer's senses will be sharpened while in the town."
 	points = 40
+
+/datum/hag_boon/trait/longstrider
+	name = "Trait - Longstrider"
+	trait_to_apply = TRAIT_LONGSTRIDER
+	desc = "The bearer's speed will not be affected by dirt."
+	points = 30
 
 // MODULAR CHANGES
 // Anyone can use this with just having magica, why do it cost 40???
